@@ -1,0 +1,100 @@
+name: MLOps Pipeline
+
+# Dipicu setiap push yang mengubah data, kode pipeline, atau konfigurasi.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/raw/**"
+      - "data/new_batches/**"
+      - "src/**"
+      - "configs/**"
+      - "tests/**"
+      - "sagemaker/**"
+      - "requirements*.txt"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # untuk commit balik registry model & laporan
+  id-token: write   # untuk login AWS via OIDC (IAM Role)
+
+concurrency:
+  group: mlops-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------- CI
+  ci:
+    name: CI (lint, unit test, validasi skema)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt -c requirements-lock.txt
+      - name: Lint
+        run: ruff check src tests scripts sagemaker
+      - name: Unit test
+        run: pytest
+      - name: Validasi skema data (raw + batch baru)
+        run: python -m src.data_audit
+
+  # ------------------------------------------------- Training lokal di runner
+  train:
+    name: Retrain + evaluasi + gate champion/challenger
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt -c requirements-lock.txt
+      - name: Jalankan pipeline
+        run: python -m src.pipeline --ablation
+      - name: Ringkasan run
+        run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: run-report-${{ github.sha }}
+          path: reports/
+      - name: Simpan registry & laporan ke repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add models reports data/splits
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan registry"
+          else
+            git commit -m "chore: update model registry & report [skip ci]"
+            git push
+          fi
+
+  # ------------------------------------- SageMaker (aktif bila AWS sudah disiapkan)
+  sagemaker:
+    name: SageMaker Pipeline + deploy endpoint
+    needs: ci
+    if: vars.USE_SAGEMAKER == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements-aws.txt pyyaml
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Upsert & jalankan SageMaker Pipeline
+        run: python sagemaker/run_pipeline.py --role "${{ secrets.SAGEMAKER_EXEC_ROLE_ARN }}" --wait
+      - name: Deploy model Approved terbaru ke endpoint
+        run: python sagemaker/deploy.py --role "${{ secrets.SAGEMAKER_EXEC_ROLE_ARN }}"

@@ -1,0 +1,3 @@
+# Jangan ubah akhir baris CSV: data_hash dihitung dari isi file, jadi harus sama di Windows & Linux
+*.csv -text
+*.joblib binary

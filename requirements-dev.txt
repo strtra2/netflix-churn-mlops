@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=7.4
+ruff>=0.5
+shap>=0.44
