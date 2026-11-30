@@ -1,0 +1,36 @@
+{
+  "version": "v001",
+  "registered_at": "2026-11-30T02:21:21+00:00",
+  "artifact": "models/v001/model.joblib",
+  "model": "xgboost",
+  "params": {
+    "learning_rate": 0.1,
+    "max_depth": 3,
+    "n_estimators": 300
+  },
+  "data_hash": "16e00950956f",
+  "config_hash": "ed1dc066c237",
+  "git_commit": "69b149d",
+  "n_train": 3492,
+  "n_val": 749,
+  "n_test": 749,
+  "val_metrics": {
+    "roc_auc": 1.0,
+    "f1": 0.9973,
+    "recall_churn": 0.9973,
+    "precision_churn": 0.9973,
+    "accuracy": 0.9973,
+    "brier": 0.0033
+  },
+  "test_metrics": {
+    "roc_auc": 0.9999,
+    "f1": 0.9934,
+    "recall_churn": 0.9894,
+    "precision_churn": 0.9973,
+    "accuracy": 0.9933,
+    "brier": 0.005,
+    "brier_baseline": 0.25,
+    "region_gap_max": 0.0188
+  },
+  "status": "Approved"
+}
