@@ -33,14 +33,16 @@ def feature_contributions(model, test: pd.DataFrame, cfg: dict, top: int = 10) -
         import shap
 
         Xt = model.named_steps["prep"].transform(X)
-        names = model.named_steps["prep"].get_feature_names_out()
+        # nama kolom diambil dari langkah encode: FeatureEngineer tidak punya get_feature_names_out
+        names = model.named_steps["prep"].named_steps["encode"].get_feature_names_out()
         sv = shap.TreeExplainer(model.named_steps["model"]).shap_values(Xt)
         sv = sv[1] if isinstance(sv, list) else sv
         if sv.ndim == 3:
             sv = sv[:, :, 1]
         imp = pd.Series(np.abs(sv).mean(axis=0), index=names)
         method = "SHAP (mean |value|, fitur hasil encoding)"
-    except Exception:
+    except Exception as e:
+        log.warning("SHAP gagal (%s: %s), memakai permutation importance", type(e).__name__, e)
         r = permutation_importance(model, X, y, scoring="roc_auc", n_repeats=5,
                                    random_state=cfg["seed"], n_jobs=-1)
         imp = pd.Series(r.importances_mean, index=X.columns)

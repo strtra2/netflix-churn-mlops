@@ -5,7 +5,7 @@ Draf ini hanya mencakup pekerjaan Claude Code (model Claude Opus 5.5) di VS Code
 ## Perubahan yang dibuat
 
 | Bagian | Perubahan | Alasan |
-|---|---|---|
+| --- | --- | --- |
 | `src/pipeline.py` | Laporan ditulis dalam UTF-8; nama run ablation diperbaiki | Emoji membuat pipeline berhenti di Windows; tanda `\|` merusak tabel |
 | `src/registry.py`, `tests/test_evaluate_registry.py` | Path model selalu memakai `/`, disertai pengecekan | Path Windows tidak terbaca di Linux (GitHub Actions) |
 | `models/champion.json`, `models/registry.json` | Path v001 diperbaiki | Menyesuaikan format baru |
@@ -20,6 +20,9 @@ Draf ini hanya mencakup pekerjaan Claude Code (model Claude Opus 5.5) di VS Code
 | `src/baseline.py`, `tests/test_baseline.py`, `src/pipeline.py` | Model pembanding sederhana ditambahkan ke laporan | Mengukur peningkatan RF dan XGBoost; tidak ikut pemilihan champion |
 | `src/utils.py`, `scripts/run_demo.py`, `.gitattributes` | Commit diteruskan ke demo; isi CSV dijaga tetap sama oleh Git | Mendukung traceability di Windows dan Linux |
 | `README.md`, `.gitignore` | Panduan dan keterbatasan ditambahkan; hasil demo dan cadangan dikecualikan dari Git | Dokumentasi dan kerapian repo |
+| `src/model_io.py`, `src/registry.py`, `tests/test_model_io.py` (3 Desember 2026) | Model champion dimuat dengan loader yang tetap bisa membaca model XGBoost dari sistem operasi lain | Model v001 buatan GitHub Actions (Linux) gagal dimuat di Windows ("input stream corrupted"), sehingga pipeline dan demo gagal |
+| `src/explain.py`, `tests/test_explain.py` (3 Desember 2026) | Nama fitur diambil dari langkah encoding; kegagalan SHAP dicatat di log | SHAP selalu gagal tanpa pesan, sehingga laporan selalu memakai permutation importance |
+| `configs/config.yaml`, `tests/test_data_audit.py` (3 Desember 2026) | Batas minimum `monthly_fee` menjadi 0,01 | Biaya 0 lolos audit, lalu membuat training gagal karena pembagian dengan nol |
 
 ## Mengapa v003 tidak valid
 

@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 
 import joblib
 
+from src.model_io import load_model_artifact
 from src.utils import ROOT
 
 
@@ -36,7 +37,8 @@ def load_champion_model(cfg):
     champ = load_champion(cfg)
     if champ is None:
         return None, None
-    return champ, joblib.load(ROOT / champ["artifact"])
+    # bukan joblib.load biasa: champion bisa dibuat di OS lain (lihat src/model_io.py)
+    return champ, load_model_artifact(ROOT / champ["artifact"])
 
 
 def register(model, entry: dict, cfg) -> dict:

@@ -39,3 +39,12 @@ def test_audit_filters_improper_rows(df, cfg):
     assert (clean["age"] >= 18).all()
     assert (clean["watch_hours"] >= 0).all()
     assert set(clean["subscription_type"]) <= {"Basic", "Standard", "Premium"}
+
+
+def test_audit_drops_zero_fee(df, cfg):
+    # monthly_fee = 0 membuat watch_hours_per_dollar tak hingga dan training gagal
+    bad = df.copy()
+    bad.loc[0, "monthly_fee"] = 0.0
+    clean, rep = audit(bad, cfg)
+    assert rep["dropped_domain_anomaly"] >= 1
+    assert (clean["monthly_fee"] > 0).all()

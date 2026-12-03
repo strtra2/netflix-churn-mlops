@@ -38,7 +38,7 @@ domain_rules:
   age: {min: 18, max: 100}
   watch_hours: {min: 0}
   last_login_days: {min: 0}
-  monthly_fee: {min: 0}
+  monthly_fee: {min: 0.01}                    # 0 membuat watch_hours_per_dollar tak hingga
   number_of_profiles: {min: 1}
   avg_watch_time_per_day: {min: 0, max: 24}   # > 24 jam/hari tidak mungkin
   churned: {min: 0, max: 1}
