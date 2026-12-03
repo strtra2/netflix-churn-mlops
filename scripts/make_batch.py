@@ -44,7 +44,8 @@ if __name__ == "__main__":
     cfg = load_config()
     test_path = ROOT / cfg["data"]["frozen_test_ids"]
     if not test_path.exists():
-        raise SystemExit(f"{test_path} belum ada. Jalankan dulu: python -m src.pipeline")
+        raise SystemExit(f"{test_path} belum ada. Jalankan dulu: git pull "
+                         "(atau python -m src.pipeline bila GitHub Actions belum pernah berjalan)")
 
     test_ids = set(pd.read_csv(test_path)["customer_id"])
     batch = make_batch(pd.read_csv(ROOT / cfg["data"]["raw_path"]), test_ids, args.n, args.seed)
