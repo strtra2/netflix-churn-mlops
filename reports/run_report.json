@@ -1,5 +1,5 @@
 {
-  "decision": "DEPLOY: v001 menjadi champion baru",
+  "decision": "TETAP: champion v001 lebih baik, v002 disimpan sebagai Rejected",
   "audit": {
     "rows_in": 5000,
     "dropped_null": 0,
@@ -21,93 +21,93 @@
         "n_estimators": 300
       },
       "val": {
-        "roc_auc": 0.9987,
-        "f1": 0.9784,
-        "recall_churn": 0.9629,
-        "precision_churn": 0.9945,
-        "accuracy": 0.9786,
-        "brier": 0.021
+        "roc_auc": 0.9985,
+        "f1": 0.9825,
+        "recall_churn": 0.9655,
+        "precision_churn": 1.0,
+        "accuracy": 0.9826,
+        "brier": 0.0221
       },
       "test": {
-        "roc_auc": 0.9991,
-        "f1": 0.9798,
-        "recall_churn": 0.9603,
-        "precision_churn": 1.0,
-        "accuracy": 0.98,
-        "brier": 0.0216,
+        "roc_auc": 0.9982,
+        "f1": 0.9785,
+        "recall_churn": 0.963,
+        "precision_churn": 0.9945,
+        "accuracy": 0.9786,
+        "brier": 0.0228,
         "brier_baseline": 0.25,
-        "region_gap_max": 0.0148
+        "region_gap_max": 0.0138
       }
     },
     "xgboost": {
       "params": {
-        "learning_rate": 0.1,
+        "learning_rate": 0.05,
         "max_depth": 3,
         "n_estimators": 300
       },
       "val": {
-        "roc_auc": 1.0,
-        "f1": 0.9973,
-        "recall_churn": 0.9973,
-        "precision_churn": 0.9973,
-        "accuracy": 0.9973,
-        "brier": 0.0033
+        "roc_auc": 0.9999,
+        "f1": 0.996,
+        "recall_churn": 0.992,
+        "precision_churn": 1.0,
+        "accuracy": 0.996,
+        "brier": 0.0051
       },
       "test": {
         "roc_auc": 0.9999,
-        "f1": 0.9934,
-        "recall_churn": 0.9894,
-        "precision_churn": 0.9973,
+        "f1": 0.9933,
+        "recall_churn": 0.9868,
+        "precision_churn": 1.0,
         "accuracy": 0.9933,
-        "brier": 0.005,
+        "brier": 0.0063,
         "brier_baseline": 0.25,
-        "region_gap_max": 0.0188
+        "region_gap_max": 0.0173
       }
     }
   },
   "baselines": {
     "Logistic Regression (semua fitur)": {
       "roc_auc": 0.9737,
-      "f1": 0.9113,
-      "recall_churn": 0.8968,
-      "precision_churn": 0.9262,
+      "f1": 0.9111,
+      "recall_churn": 0.8942,
+      "precision_churn": 0.9286,
       "accuracy": 0.9119,
-      "brier": 0.065
+      "brier": 0.0656
     },
     "Logistic Regression (2 kolom)": {
-      "roc_auc": 0.9283,
-      "f1": 0.8465,
-      "recall_churn": 0.8386,
-      "precision_churn": 0.8544,
-      "accuracy": 0.8465,
+      "roc_auc": 0.9276,
+      "f1": 0.8507,
+      "recall_churn": 0.8439,
+      "precision_churn": 0.8575,
+      "accuracy": 0.8505,
       "brier": 0.1074
     },
     "Decision Tree depth 3 (2 kolom)": {
-      "roc_auc": 0.9336,
-      "f1": 0.8963,
-      "recall_churn": 0.9259,
-      "precision_churn": 0.8685,
-      "accuracy": 0.8919,
-      "brier": 0.0898
+      "roc_auc": 0.9309,
+      "f1": 0.9001,
+      "recall_churn": 0.9418,
+      "precision_churn": 0.862,
+      "accuracy": 0.8945,
+      "brier": 0.0892
     }
   },
   "challenger": "xgboost",
   "challenger_test_metrics": {
     "roc_auc": 0.9999,
-    "f1": 0.9934,
-    "recall_churn": 0.9894,
-    "precision_churn": 0.9973,
+    "f1": 0.9933,
+    "recall_churn": 0.9868,
+    "precision_churn": 1.0,
     "accuracy": 0.9933,
-    "brier": 0.005,
+    "brier": 0.0063,
     "brier_baseline": 0.25,
-    "region_gap_max": 0.0188,
+    "region_gap_max": 0.0173,
     "region_gaps": {
-      "Africa": 0.0055,
-      "Asia": 0.0188,
-      "Europe": 0.0034,
-      "North America": 0.0068,
-      "Oceania": 0.0011,
-      "South America": 0.0013
+      "Africa": 0.0051,
+      "Asia": 0.0173,
+      "Europe": 0.0078,
+      "North America": 0.0126,
+      "Oceania": 0.0047,
+      "South America": 0.0038
     }
   },
   "success_criteria": {
@@ -117,53 +117,73 @@
     "brier < baseline": true,
     "region_gap < 0.03": true
   },
-  "champion_before": null,
+  "champion_before": {
+    "version": "v001",
+    "test_metrics": {
+      "roc_auc": 0.9999,
+      "f1": 0.9934,
+      "recall_churn": 0.9894,
+      "precision_churn": 0.9973,
+      "accuracy": 0.9933,
+      "brier": 0.005,
+      "brier_baseline": 0.25,
+      "region_gap_max": 0.0188,
+      "region_gaps": {
+        "Africa": 0.0055,
+        "Asia": 0.0188,
+        "Europe": 0.0034,
+        "North America": 0.0068,
+        "Oceania": 0.0011,
+        "South America": 0.0013
+      }
+    }
+  },
   "feature_selection": {
     "high_corr_pairs(|r|>0.5)": [],
     "monthly_fee_1to1_with_subscription_type": true
   },
   "feature_contributions": {
-    "method": "Permutation importance (penurunan ROC-AUC, kolom mentah)",
+    "method": "SHAP (mean |value|, fitur hasil encoding)",
     "top": {
-      "watch_hours": 0.1326,
-      "last_login_days": 0.0889,
-      "avg_watch_time_per_day": 0.0686,
-      "number_of_profiles": 0.0418,
-      "subscription_type": 0.0268,
-      "payment_method": 0.0212,
-      "monthly_fee": 0.0006,
-      "region": 0.0,
-      "gender": 0.0,
-      "device": 0.0
+      "last_login_days": 2.22,
+      "avg_watch_time_per_day": 2.1066,
+      "watch_hours": 2.0489,
+      "subscription_type": 1.6622,
+      "number_of_profiles": 1.403,
+      "auto_renew": 1.2597,
+      "engagement_score": 0.6824,
+      "fee_per_profile": 0.6072,
+      "inactivity_bin_15-30": 0.1299,
+      "watch_hours_per_dollar": 0.092
     }
   },
-  "pipeline_minutes": 0.05,
+  "pipeline_minutes": 0.04,
   "pipeline_under_limit": true,
   "traceability": {
     "data_hash": "16e00950956f",
-    "config_hash": "ed1dc066c237",
-    "git_commit": "69b149d"
+    "config_hash": "fe237177569d",
+    "git_commit": "2b44f78"
   },
   "ablation_last_login_days": {
     "random_forest (last_login_days=ya)": {
-      "roc_auc": 0.9991,
-      "f1": 0.9798,
-      "recall_churn": 0.9603
+      "roc_auc": 0.9982,
+      "f1": 0.9785,
+      "recall_churn": 0.963
     },
     "xgboost (last_login_days=ya)": {
       "roc_auc": 0.9999,
-      "f1": 0.9934,
-      "recall_churn": 0.9894
+      "f1": 0.9933,
+      "recall_churn": 0.9868
     },
     "random_forest (last_login_days=tidak)": {
-      "roc_auc": 0.9665,
-      "f1": 0.9063,
-      "recall_churn": 0.9339
+      "roc_auc": 0.9657,
+      "f1": 0.8923,
+      "recall_churn": 0.9312
     },
     "xgboost (last_login_days=tidak)": {
-      "roc_auc": 0.9939,
-      "f1": 0.958,
-      "recall_churn": 0.9656
+      "roc_auc": 0.9953,
+      "f1": 0.9596,
+      "recall_churn": 0.9735
     }
   }
 }

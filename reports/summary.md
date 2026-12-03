@@ -1,6 +1,6 @@
 # Laporan Pipeline Netflix Churn
 
-**Keputusan:** DEPLOY: v001 menjadi champion baru
+**Keputusan:** TETAP: champion v001 lebih baik, v002 disimpan sebagai Rejected
 
 ## Audit data
 - Baris masuk: 5000, baris bersih: 4990
@@ -12,16 +12,16 @@
 
 | Model | ROC-AUC | F1 | Recall churn | Brier | Region gap max |
 |---|---|---|---|---|---|
-| random_forest | 0.9991 | 0.9798 | 0.9603 | 0.0216 | 0.0148 |
-| xgboost | 0.9999 | 0.9934 | 0.9894 | 0.005 | 0.0188 |
+| random_forest | 0.9982 | 0.9785 | 0.963 | 0.0228 | 0.0138 |
+| xgboost | 0.9999 | 0.9933 | 0.9868 | 0.0063 | 0.0173 |
 
 ## Baseline sederhana (test set beku, tidak ikut pemilihan champion)
 
 | Model | ROC-AUC | F1 | Recall churn | Brier |
 |---|---|---|---|---|
-| Logistic Regression (semua fitur) | 0.9737 | 0.9113 | 0.8968 | 0.065 |
-| Logistic Regression (2 kolom) | 0.9283 | 0.8465 | 0.8386 | 0.1074 |
-| Decision Tree depth 3 (2 kolom) | 0.9336 | 0.8963 | 0.9259 | 0.0898 |
+| Logistic Regression (semua fitur) | 0.9737 | 0.9111 | 0.8942 | 0.0656 |
+| Logistic Regression (2 kolom) | 0.9276 | 0.8507 | 0.8439 | 0.1074 |
+| Decision Tree depth 3 (2 kolom) | 0.9309 | 0.9001 | 0.9418 | 0.0892 |
 
 2 kolom = watch_hours dan last_login_days.
 
@@ -34,26 +34,26 @@ Challenger (terbaik di validation): **xgboost**
 - ✅ f1 > 0.85
 - ✅ brier < baseline
 - ✅ region_gap < 0.03
-- ✅ durasi pipeline < 15 menit (0.05 menit)
+- ✅ durasi pipeline < 15 menit (0.04 menit)
 
-## Kontribusi fitur (Permutation importance (penurunan ROC-AUC, kolom mentah))
+## Kontribusi fitur (SHAP (mean |value|, fitur hasil encoding))
 
-- watch_hours: 0.1326
-- last_login_days: 0.0889
-- avg_watch_time_per_day: 0.0686
-- number_of_profiles: 0.0418
-- subscription_type: 0.0268
-- payment_method: 0.0212
-- monthly_fee: 0.0006
-- region: 0.0
-- gender: 0.0
-- device: 0.0
+- last_login_days: 2.22
+- avg_watch_time_per_day: 2.1066
+- watch_hours: 2.0489
+- subscription_type: 1.6622
+- number_of_profiles: 1.403
+- auto_renew: 1.2597
+- engagement_score: 0.6824
+- fee_per_profile: 0.6072
+- inactivity_bin_15-30: 0.1299
+- watch_hours_per_dollar: 0.092
 
 ## Ablation last_login_days
 
 | Run | ROC-AUC | F1 | Recall |
 |---|---|---|---|
-| random_forest (last_login_days=ya) | 0.9991 | 0.9798 | 0.9603 |
-| xgboost (last_login_days=ya) | 0.9999 | 0.9934 | 0.9894 |
-| random_forest (last_login_days=tidak) | 0.9665 | 0.9063 | 0.9339 |
-| xgboost (last_login_days=tidak) | 0.9939 | 0.958 | 0.9656 |
+| random_forest (last_login_days=ya) | 0.9982 | 0.9785 | 0.963 |
+| xgboost (last_login_days=ya) | 0.9999 | 0.9933 | 0.9868 |
+| random_forest (last_login_days=tidak) | 0.9657 | 0.8923 | 0.9312 |
+| xgboost (last_login_days=tidak) | 0.9953 | 0.9596 | 0.9735 |
